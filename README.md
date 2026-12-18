@@ -47,7 +47,9 @@ Reglerne, i prioriteret rækkefølge:
 3. **6 spillere:** ny pause-makker hver gang, og pause-par spredes.
 4. Makkere og modstandere fordeles jævnt.
 
-Med 6 spillere kan man ikke både altid få 2–3 kampe mellem pauserne og få en ny pause-makker hver gang. I gennemsnit spiller man præcis 2 kampe mellem pauserne. Den eneste måde at skifte pause-makker på er derfor, at nogen af og til kun får 1 kamp mellem to pauser. Generatoren holder det på højst én gang pr. spiller ved 9 runder.
+Med 6 spillere kan man ikke både altid få 2–3 kampe mellem pauserne og få en ny pause-makker hver gang. I gennemsnit spiller man præcis 2 kampe mellem pauserne. Den eneste måde at skifte pause-makker på er derfor, at nogen af og til kun får 1 kamp mellem to pauser. Generatoren holder det på højst 1–2 gange pr. spiller ved 15 runder.
+
+Standarden er 15 runder med kampe til 15 (ca. 8 min pr. runde, i alt ca. 2 timer). Det går perfekt op: med 4 spillere er alle makkere 5 gange, med 5 spillere 3 gange og med 6 spillere 2 gange, og med 6 spillere bruges alle 15 pause-par præcis én gang.
 
 Samme seed giver altid samme skema. "Bland rækkefølgen" vælger et nyt seed.
 

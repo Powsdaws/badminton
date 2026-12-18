@@ -60,6 +60,22 @@ test("6 spillere, 9 runder: 9 forskellige pause-par og sjældent kun 1 kamp mell
   }
 });
 
+test("standard på 15 runder (kampe til 15) går perfekt op", () => {
+  for (const seed of [1, 2, 3]) {
+    const s4 = stats(4, generate(4, 15, seed));
+    assert.ok(s4.partnerCounts.every((c) => c === 5), "4 spillere, makkere: " + s4.partnerCounts);
+
+    const s5 = stats(5, generate(5, 15, seed));
+    assert.ok(s5.partnerCounts.every((c) => c === 3), "5 spillere, makkere: " + s5.partnerCounts);
+    assert.deepStrictEqual(s5.pauses, [3, 3, 3, 3, 3]);
+
+    const s6 = stats(6, generate(6, 15, seed));
+    assert.ok(s6.partnerCounts.every((c) => c === 2), "6 spillere, makkere: " + s6.partnerCounts);
+    assert.strictEqual(s6.restPairCounts.length, 15, "alle 15 pause-par bruges");
+    assert.ok(s6.restPairCounts.every((c) => c === 1), "pause-par: " + s6.restPairCounts);
+  }
+});
+
 test("samme seed giver samme skema", () => {
   assert.deepStrictEqual(generate(6, 9, 42), generate(6, 9, 42));
 });

@@ -302,8 +302,8 @@
     };
   }
 
-  /** Foreslået antal runder til ca. 2 timer med kampe til 21. */
-  const DEFAULT_ROUNDS = { 4: 9, 5: 10, 6: 9, 7: 9, 8: 10 };
+  /** Foreslået antal runder til ca. 2 timer med kampe til 15 (ca. 8 min pr. runde). */
+  const DEFAULT_ROUNDS = { 4: 15, 5: 15, 6: 15, 7: 15, 8: 15 };
 
   return { generate, stats, candidateMatches, streakRule, DEFAULT_ROUNDS };
 });

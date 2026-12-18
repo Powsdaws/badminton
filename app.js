@@ -3,7 +3,8 @@
 
   const S = window.BadmintonSchedule;
   const PLAYER_OPTIONS = [4, 5, 6];
-  const MIN_PER_ROUND = 13; // en double til 21 inkl. skift
+  const POINTS = 15; // kampe spilles til 15
+  const MIN_PER_ROUND = 8; // en double til 15 inkl. skift
   const MAX_ROUNDS = 24;
   const STORE = "badminton-rotation";
 
@@ -62,7 +63,7 @@
   function renderRoundsControl() {
     $("rounds").value = state.rounds;
     $("rounds-hint").textContent =
-      `Ca. ${formatDuration(state.rounds * MIN_PER_ROUND)} med kampe til 21.`;
+      `Ca. ${formatDuration(state.rounds * MIN_PER_ROUND)} med kampe til ${POINTS}.`;
   }
 
   function setRounds(v) {
@@ -123,7 +124,7 @@
     sheet.innerHTML = `
       <header class="sheet-head">
         <div>
-          <p class="kicker">Badminton · double · én bane</p>
+          <p class="kicker">Badminton · double · én bane · kampe til ${POINTS}</p>
           <h2>${n} spillere <span class="sep">/</span> ${rounds} runder</h2>
         </div>
         <div class="date">Dato <span class="line"></span></div>
