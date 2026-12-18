@@ -36,4 +36,18 @@ node --test
 
 ## Sådan fungerer generatoren
 
-Generatoren bygger skemaet runde for runde. For hver runde vælger den den kamp, der koster mindst "ufairhed": pauser til dem, der har haft færrest, ingen pause to gange i træk, og nye makkere og modstandere frem for gentagelser. Det gøres 600 gange med forskellig tilfældig rækkefølge, og det bedste skema beholdes. Samme seed giver altid samme skema. "Bland rækkefølgen" vælger et nyt seed.
+Generatoren bruger en *beam search*. Den bygger skemaet runde for runde, men holder op til 300 delvise skemaer i gang på én gang og beholder hele tiden dem med mindst "ufairhed". På den måde kan den planlægge frem, fx hvornår pause-makkere skal skifte.
+
+Reglerne, i prioriteret rækkefølge:
+
+1. Alle får lige mange pauser, og ingen holder pause to runder i træk.
+2. Kampe i træk:
+   - **5 spillere:** altid præcis 4 kampe mellem hver pause.
+   - **6 spillere:** højst 3 kampe i træk, helst 2–3 mellem pauserne.
+3. **6 spillere:** ny pause-makker hver gang, og pause-par spredes.
+4. Makkere og modstandere fordeles jævnt.
+
+Med 6 spillere kan man ikke både altid få 2–3 kampe mellem pauserne og få en ny pause-makker hver gang. I gennemsnit spiller man præcis 2 kampe mellem pauserne. Den eneste måde at skifte pause-makker på er derfor, at nogen af og til kun får 1 kamp mellem to pauser. Generatoren holder det på højst én gang pr. spiller ved 9 runder.
+
+Samme seed giver altid samme skema. "Bland rækkefølgen" vælger et nyt seed.
+
