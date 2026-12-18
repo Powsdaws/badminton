@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badminton-rotation – print et spilleskema</title>
+  <meta name="description" content="Lav et fair rotationspapir til badminton double på én bane for 4, 5 eller 6 spillere. Print det eller gem som PDF.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏸</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <aside class="controls" aria-label="Indstillinger">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">🏸</span>
+        <div>
+          <h1>Badminton-rotation</h1>
+          <p>Double på én bane. Alle får lige mange kampe og pauser og spiller med alle.</p>
+        </div>
+      </header>
+
+      <section class="field">
+        <h2 class="label" id="players-label">Antal spillere</h2>
+        <div class="segmented" role="radiogroup" aria-labelledby="players-label" id="players"></div>
+      </section>
+
+      <section class="field">
+        <h2 class="label" id="rounds-label">Antal runder</h2>
+        <div class="stepper">
+          <button type="button" id="rounds-minus" aria-label="Færre runder">−</button>
+          <input id="rounds" type="number" min="1" max="24" inputmode="numeric" aria-labelledby="rounds-label">
+          <button type="button" id="rounds-plus" aria-label="Flere runder">+</button>
+        </div>
+        <p class="hint" id="rounds-hint"></p>
+      </section>
+
+      <section class="field">
+        <h2 class="label">Navne <span class="optional">valgfrit</span></h2>
+        <p class="hint">Lad felterne stå tomme, hvis I vil skrive navnene på papiret.</p>
+        <ol class="names" id="names"></ol>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="secondary" id="shuffle">Bland rækkefølgen</button>
+        <button type="button" class="primary" id="print">Print / gem som PDF</button>
+      </div>
+      <p class="hint small">Vælg "Gem som PDF" som printer for at downloade papiret.</p>
+    </aside>
+
+    <section class="preview" aria-label="Forhåndsvisning af papiret">
+      <article class="sheet" id="sheet"></article>
+    </section>
+  </main>
+
+  <script src="schedule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
